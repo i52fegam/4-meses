@@ -1,0 +1,146 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="theme-color" content="#140F10" />
+
+  <!-- Vista previa elegante al compartir por WhatsApp -->
+  <meta property="og:title" content="Solo para ti ✨" />
+  <meta property="og:description" content="Tengo algo preparado para celebrar nuestros 4 meses..." />
+  <meta property="og:type" content="website" />
+
+  <title>4 Meses Juntos ✨</title>
+
+  <!-- Tipografías Google Fonts: Playfair Display (romántica) + Inter (lectura móvil limpia) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,500;0,700;1,400&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <!-- PANTALLA 1: ACCESO PRIVADO (GATEKEEPER) -->
+  <main id="gatekeeper" class="gatekeeper" aria-labelledby="gate-title">
+    <div class="gate-card">
+      <span class="gate-badge">08 · 08 · 2026</span>
+      <h1 id="gate-title" class="gate-title">Solo para nosotros dos</h1>
+      <p id="gate-subtitle" class="gate-subtitle">Introduce nuestra fecha especial para entrar (DDMMAAAA)</p>
+
+      <form id="gate-form" class="gate-form" novalidate>
+        <input
+          type="password"
+          id="gate-input"
+          class="gate-input"
+          inputmode="numeric"
+          pattern="[0-9]*"
+          maxlength="12"
+          placeholder="••••••••"
+          autocomplete="off"
+          required
+          aria-label="Código de acceso"
+        />
+        <button type="submit" id="gate-submit" class="btn-primary">Entrar</button>
+      </form>
+
+      <p id="gate-error" class="gate-error" role="alert" aria-live="polite"></p>
+    </div>
+  </main>
+
+  <!-- PANTALLA 2: CONTENIDO PRINCIPAL DESBLOQUEADO -->
+  <div id="main-content" class="main-content hidden">
+    <!-- Botón flotante opcional para canción -->
+    <button id="audio-toggle" class="audio-btn hidden" type="button" aria-label="Reproducir o pausar música">
+      <span id="audio-icon">🎵</span>
+      <span id="audio-label" class="audio-label">Nuestra canción</span>
+    </button>
+    <audio id="bg-audio" preload="none" loop></audio>
+
+    <!-- HERO Y CONTADOR EN TIEMPO REAL -->
+    <header class="hero">
+      <div class="hero-glow"></div>
+      <span id="hero-badge" class="pill-badge">4 Meses Juntos</span>
+      <h1 id="hero-title" class="hero-title">Feliz cuarto mes, mi amor</h1>
+      <p id="hero-subtitle" class="hero-subtitle">Desde el 8 de agosto de 2026 contando cada segundo contigo.</p>
+
+      <section class="counter-box" aria-label="Tiempo juntos">
+        <div class="counter-grid">
+          <div class="counter-item">
+            <span id="count-months" class="counter-num">4</span>
+            <span class="counter-unit">Meses</span>
+          </div>
+          <div class="counter-item">
+            <span id="count-days" class="counter-num">0</span>
+            <span class="counter-unit">Días</span>
+          </div>
+          <div class="counter-item">
+            <span id="count-hours" class="counter-num">00</span>
+            <span class="counter-unit">Horas</span>
+          </div>
+          <div class="counter-item">
+            <span id="count-minutes" class="counter-num">00</span>
+            <span class="counter-unit">Min</span>
+          </div>
+          <div class="counter-item counter-seconds">
+            <span id="count-seconds" class="counter-num">00</span>
+            <span class="counter-unit">Seg</span>
+          </div>
+        </div>
+      </section>
+    </header>
+
+    <!-- CARTA / DEDICATORIA -->
+    <section class="section container" aria-labelledby="letter-heading">
+      <article class="letter-card">
+        <h2 id="letter-heading" class="section-title">Para ti, por estos 4 meses</h2>
+        <div id="letter-body" class="letter-body"></div>
+        <p id="letter-signature" class="letter-signature"></p>
+      </article>
+    </section>
+
+    <!-- GALERÍA POLAROID -->
+    <section class="section container" aria-labelledby="gallery-heading">
+      <h2 id="gallery-heading" class="section-title">Nuestros momentos</h2>
+      <p class="section-subtitle">Toca cualquier foto para verla en grande</p>
+      <div id="photo-grid" class="photo-grid"></div>
+    </section>
+
+    <!-- PLAN INTERACTIVO DEL SÁBADO -->
+    <section class="section container" aria-labelledby="plan-heading">
+      <h2 id="plan-heading" class="section-title">Nuestro Plan del Sábado</h2>
+      <p id="plan-subheading" class="section-subtitle">Toca cada tarjeta para descubrir lo que nos espera</p>
+      <div id="plan-cards" class="plan-cards"></div>
+    </section>
+
+    <!-- CONFIRMACIÓN DE CITA (WHATSAPP + CONFETI) -->
+    <section class="section container rsvp-section" aria-labelledby="rsvp-heading">
+      <div class="rsvp-card">
+        <h2 id="rsvp-heading" class="section-title">¿Listos para el sábado?</h2>
+        <p id="rsvp-text" class="rsvp-text">Si aceptas la cita, pulsa el botón para confirmarme que vienes con ganas.</p>
+        <button id="rsvp-btn" class="btn-primary btn-rsvp" type="button">Acepto la cita ❤️</button>
+        <p id="rsvp-feedback" class="rsvp-feedback" aria-live="polite"></p>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <p>Hecho con mucho cariño para celebrar nuestros 4 meses · 08/08/2026</p>
+    </footer>
+  </div>
+
+  <!-- LIGHTBOX MODAL PARA AMPLIAR FOTOS EN MÓVIL -->
+  <div id="lightbox" class="lightbox hidden" role="dialog" aria-modal="true" aria-label="Foto ampliada">
+    <button id="lightbox-close" class="lightbox-close" type="button" aria-label="Cerrar foto">&times;</button>
+    <div class="lightbox-content">
+      <img id="lightbox-img" src="" alt="" />
+      <p id="lightbox-date" class="lightbox-date"></p>
+      <p id="lightbox-caption" class="lightbox-caption"></p>
+    </div>
+  </div>
+
+  <!-- Contenedor de corazones flotantes al confirmar -->
+  <div id="hearts-container" class="hearts-container" aria-hidden="true"></div>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
