@@ -54,3 +54,4 @@ window.calculateElapsedParts = function(startDate, currentDate = new Date()) {
   return { months, days, hours, minutes, seconds };
 }
 
+
