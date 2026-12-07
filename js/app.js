@@ -1,5 +1,4 @@
-﻿
-const SESSION_KEY = "aniversario_unlocked_v1";
+﻿const SESSION_KEY = "aniversario_unlocked_v1";
 let clockInterval = null;
 
 function pad2(num) {
@@ -113,7 +112,7 @@ function renderGallery() {
     let imageLoaded = true;
     img.addEventListener("error", () => {
       imageLoaded = false;
-      imgWrap.innerHTML = <span class="polaroid-fallback">Añade aquí:<br></span>;
+      imgWrap.innerHTML = `<span class="polaroid-fallback">Añade aquí:<br>${photo.src}</span>`;
     });
 
     imgWrap.appendChild(img);
@@ -161,19 +160,19 @@ function renderSaturdayPlan() {
     card.setAttribute("tabindex", "0");
     card.setAttribute("aria-expanded", "false");
 
-    const detailsListItems = act.details.map((item) => <li></li>).join("");
+    const detailsListItems = act.details.map((item) => `<li>${item}</li>`).join("");
 
-    card.innerHTML = 
+    card.innerHTML = `
       <div class="plan-header">
         <div>
-          <span class="plan-badge"></span>
-          <h3 class="plan-title"></h3>
+          <span class="plan-badge">${act.badge}</span>
+          <h3 class="plan-title">${act.title}</h3>
         </div>
         <span class="plan-toggle-icon" aria-hidden="true">⌄</span>
       </div>
-      <p class="plan-summary"></p>
-      <ul class="plan-details hidden"></ul>
-    ;
+      <p class="plan-summary">${act.summary}</p>
+      <ul class="plan-details hidden">${detailsListItems}</ul>
+    `;
 
     const detailsEl = card.querySelector(".plan-details");
 
@@ -206,7 +205,6 @@ function initAudioPlayer() {
   label.textContent = SITE_DATA.audio.title || "Música";
   audio.src = SITE_DATA.audio.src;
 
-  // Mostrar botón solo si el archivo existe y puede cargarse
   audio.addEventListener("error", () => {
     btn.classList.add("hidden");
   });
@@ -244,8 +242,8 @@ function spawnHearts() {
     const heart = document.createElement("span");
     heart.className = "floating-heart";
     heart.textContent = symbols[i % symbols.length];
-    heart.style.left = ${Math.random() * 92 + 4}%;
-    heart.style.animationDelay = ${Math.random() * 0.7}s;
+    heart.style.left = `${Math.random() * 92 + 4}%`;
+    heart.style.animationDelay = `${Math.random() * 0.7}s`;
     container.appendChild(heart);
 
     setTimeout(() => heart.remove(), 3600);
@@ -269,7 +267,7 @@ function initRsvp() {
 
     if (cleanPhone) {
       setTimeout(() => {
-        window.open(https://wa.me/?text=, "_blank", "noopener");
+        window.open(`https://wa.me/${cleanPhone}?text=${encodedMsg}`, "_blank", "noopener");
       }, 650);
     }
   });
@@ -285,5 +283,3 @@ function initUnlockedExperience() {
 }
 
 document.addEventListener("DOMContentLoaded", initGatekeeper);
-
-
