@@ -236,7 +236,7 @@ function initAudioPlayer() {
 
 function spawnHearts() {
   const container = document.getElementById("hearts-container");
-  const symbols = ["❤️", "🍷", "✨", "🥂", "🧸"];
+  const symbols = ["🩵", "🍷", "✨", "🥂", "🧸"];
 
   for (let i = 0; i < 22; i++) {
     const heart = document.createElement("span");
@@ -283,3 +283,4 @@ function initUnlockedExperience() {
 }
 
 document.addEventListener("DOMContentLoaded", initGatekeeper);
+

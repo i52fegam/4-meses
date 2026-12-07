@@ -23,7 +23,7 @@ window.SITE_DATA = {
       "Quería preparar algo distinto para celebrar este fin de semana como te mereces: sin prisas, cuidando cada detalle y disfrutando simplemente de estar juntos.",
       "Gracias por ser tú, por cada rato juntos y por hacer que cualquier plan normal se convierta en mi favorito."
     ],
-    signature: "Con todo mi cariño, tuyo ❤️"
+    signature: "Con todo mi cariño, tuyo 🩵"
   },
 
   photos: [
@@ -98,10 +98,11 @@ window.SITE_DATA = {
   rsvp: {
     heading: "¿Listos para el sábado?",
     text: "Si aceptas la cita, pulsa el botón para confirmarme que vienes con ganas.",
-    buttonText: "Acepto la cita ❤️",
+    buttonText: "Acepto la cita 🩵",
     whatsappPhone: "", // Opcional: pon tu número con prefijo sin '+' (ej. "34600112233")
-    whatsappMessage: "¡He visto la web! Acepto encantada la cita del sábado por nuestros 4 meses ❤️🍷✨"
+    whatsappMessage: "¡He visto la web! Acepto encantada la cita del sábado por nuestros 4 meses 🩵🍷✨"
   }
 };
+
 
 
