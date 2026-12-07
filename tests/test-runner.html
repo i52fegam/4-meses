@@ -1,0 +1,83 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>Tests Unitarios - 4 Meses</title>
+  <style>
+    body { font-family: monospace; background: #140f10; color: #f7f1ee; padding: 2rem; line-height: 1.6; }
+    .pass { color: #6ee7b7; }
+    .fail { color: #fca5a5; font-weight: bold; }
+    h1 { color: #d4af37; }
+  </style>
+</head>
+<body>
+  <h1>Suite de Pruebas Automatizadas</h1>
+  <ul id="results"></ul>
+  <p id="summary"></p>
+
+  <script src="../js/time-utils.js"></script>
+  <script>
+    const resultsEl = document.getElementById("results");
+    let passed = 0;
+    let failed = 0;
+
+    function assertEqual(actual, expected, testName) {
+      const ok = JSON.stringify(actual) === JSON.stringify(expected);
+      const li = document.createElement("li");
+      if (ok) {
+        passed++;
+        li.className = "pass";
+        li.textContent = `[PASS] ${testName}`;
+      } else {
+        failed++;
+        li.className = "fail";
+        li.textContent = `[FAIL] ${testName} -> Esperado: ${JSON.stringify(expected)}, Recibido: ${JSON.stringify(actual)}`;
+      }
+      resultsEl.appendChild(li);
+    }
+
+    const START = "2026-08-08T00:00:00";
+
+    // 1. Casos nominales de calendario
+    assertEqual(
+      calculateElapsedParts(START, "2026-12-07T23:59:59"),
+      { months: 3, days: 29, hours: 23, minutes: 59, seconds: 59 },
+      "1 segundo antes de cumplir 4 meses (3m 29d 23h 59m 59s)"
+    );
+
+    assertEqual(
+      calculateElapsedParts(START, "2026-12-08T00:00:00"),
+      { months: 4, days: 0, hours: 0, minutes: 0, seconds: 0 },
+      "Justo a las 00:00 del 8 de diciembre (4m 0d 0h 0m 0s exactos)"
+    );
+
+    assertEqual(
+      calculateElapsedParts(START, "2026-12-12T21:30:00"),
+      { months: 4, days: 4, hours: 21, minutes: 30, seconds: 0 },
+      "El sábado 12 de diciembre por la noche (4m 4d 21h 30m)"
+    );
+
+    // 2. Casos límite de fecha
+    assertEqual(
+      calculateElapsedParts(START, "2026-08-01T12:00:00"),
+      { months: 0, days: 0, hours: 0, minutes: 0, seconds: 0 },
+      "Fecha anterior al inicio devuelve todo a 0"
+    );
+
+    assertEqual(
+      calculateElapsedParts("fecha-invalida", "2026-12-08T00:00:00"),
+      { months: 0, days: 0, hours: 0, minutes: 0, seconds: 0 },
+      "Fecha corrupta se controla sin lanzar excepciones"
+    );
+
+    // 3. Validación de contraseña
+    assertEqual(validateAccessCode("08082026", "08082026"), true, "Clave exacta válida");
+    assertEqual(validateAccessCode("  08082026  ", "08082026"), true, "Clave con espacios accidentales válida");
+    assertEqual(validateAccessCode("08082025", "08082026"), false, "Año incorrecto rechazado");
+    assertEqual(validateAccessCode("", "08082026"), false, "Entrada vacía rechazada");
+    assertEqual(validateAccessCode(null, "08082026"), false, "Entrada null rechazada");
+
+    document.getElementById("summary").textContent = `Total: ${passed + failed} | Pasados: ${passed} | Fallidos: ${failed}`;
+  </script>
+</body>
+</html>
