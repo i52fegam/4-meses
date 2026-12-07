@@ -1,5 +1,5 @@
 ﻿// Configuración y contenido personalizable de la web
-export const SITE_DATA = {
+window.SITE_DATA = {
   auth: {
     secretCode: "08082026",
     title: "Solo para nosotros dos",
@@ -103,3 +103,4 @@ export const SITE_DATA = {
     whatsappMessage: "¡He visto la web! Acepto encantada la cita del sábado por nuestros 4 meses ❤️🍷✨"
   }
 };
+

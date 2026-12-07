@@ -1,7 +1,7 @@
 ﻿/**
  * Valida la clave introducida ignorando espacios laterales y diferencias de mayúsculas.
  */
-export function validateAccessCode(input, expectedCode) {
+window.validateAccessCode = function(input, expectedCode) {
   if (typeof input !== "string" || typeof expectedCode !== "string") {
     return false;
   }
@@ -12,7 +12,7 @@ export function validateAccessCode(input, expectedCode) {
  * Calcula la diferencia exacta de calendario (meses, días, horas, minutos, segundos)
  * entre startDate y currentDate.
  */
-export function calculateElapsedParts(startDate, currentDate = new Date()) {
+window.calculateElapsedParts = function(startDate, currentDate = new Date()) {
   const start = startDate instanceof Date ? startDate : new Date(startDate);
   const now = currentDate instanceof Date ? currentDate : new Date(currentDate);
 
@@ -53,3 +53,4 @@ export function calculateElapsedParts(startDate, currentDate = new Date()) {
 
   return { months, days, hours, minutes, seconds };
 }
+

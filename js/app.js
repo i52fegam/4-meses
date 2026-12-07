@@ -1,6 +1,4 @@
-﻿import { SITE_DATA } from "./data.js";
-import { validateAccessCode, calculateElapsedParts } from "./time-utils.js";
-
+﻿
 const SESSION_KEY = "aniversario_unlocked_v1";
 let clockInterval = null;
 
@@ -287,3 +285,4 @@ function initUnlockedExperience() {
 }
 
 document.addEventListener("DOMContentLoaded", initGatekeeper);
+
