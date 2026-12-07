@@ -99,10 +99,11 @@ window.SITE_DATA = {
     heading: "¿Listos para el sábado?",
     text: "Si aceptas la cita, pulsa el botón para confirmarme que vienes con ganas.",
     buttonText: "Acepto la cita 🩵",
-    whatsappPhone: "", // Opcional: pon tu número con prefijo sin '+' (ej. "34600112233")
+    whatsappPhone: "34644936422", // Opcional: pon tu número con prefijo sin '+' (ej. "34600112233")
     whatsappMessage: "¡He visto la web! Acepto encantada la cita del sábado por nuestros 4 meses 🩵🍷✨"
   }
 };
+
 
 
 
