@@ -12,7 +12,7 @@ window.SITE_DATA = {
   couple: {
     startDate: "2026-08-08T00:00:00",
     anniversaryLabel: "4 Meses Juntos",
-    heroTitle: "Feliz cuarto mes, mi amor",
+    heroTitle: "Felices 4 meses, mi amor",
     heroSubtitle: "Desde el 8 de agosto de 2026 contando cada segundo contigo."
   },
 
@@ -103,6 +103,7 @@ window.SITE_DATA = {
     whatsappMessage: "¡He visto la web! Acepto encantada la cita del sábado por nuestros 4 meses 🩵🍷✨"
   }
 };
+
 
 
 
